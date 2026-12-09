@@ -1,0 +1,87 @@
+﻿site_name: Telecom & Datacom Architect Handbook
+site_description: Architectural patterns, protocol deep-dives, call flows, and system design notes for Telecom and Datacom Architects.
+site_author: Kiran Kumar Kadarla
+repo_url: https://github.com/kirankumarkadarla-ai4net/telecom-datacom-architect-handbook
+repo_name: kirankumarkadarla-ai4net/telecom-datacom-architect-handbook
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Datacom Core:
+      - 01-datacom-core/index.md
+      - BGP Deep Dive: 01-datacom-core/bgp-deep-dive.md
+      - IGP (OSPF & IS-IS): 01-datacom-core/igp-ospf-isis.md
+      - Segment Routing (SR-MPLS & SRv6): 01-datacom-core/segment-routing.md
+      - EVPN-VXLAN Fabrics: 01-datacom-core/evpn-vxlan.md
+      - QoS & High Availability: 01-datacom-core/qos-and-ha.md
+  - 5G & Packet Core:
+      - 02-packet-core-5g/index.md
+      - 5G SBA Overview: 02-packet-core-5g/5g-sba-overview.md
+      - Control Plane (AMF/SMF/PCF): 02-packet-core-5g/control-plane.md
+      - User Plane (UPF & PFCP): 02-packet-core-5g/user-plane-upf.md
+      - Network Slicing: 02-packet-core-5g/network-slicing.md
+      - Location Services (LCS): 02-packet-core-5g/location-services.md
+  - Data Plane & Cloud-Native:
+      - 03-data-plane-cloud-native/index.md
+      - DPDK Architecture: 03-data-plane-cloud-native/dpdk-architecture.md
+      - eBPF & XDP: 03-data-plane-cloud-native/ebpf-xdp.md
+      - CNFs & Kubernetes Networking: 03-data-plane-cloud-native/cnf-kubernetes.md
+      - Observability at Scale: 03-data-plane-cloud-native/observability.md
+  - System Design Scenarios:
+      - 04-system-design-scenarios/index.md
+      - MEC & Edge Breakout: 04-system-design-scenarios/mec-edge-breakout.md
+      - Geo-Redundancy & DR: 04-system-design-scenarios/geo-redundancy-dr.md
+      - Control vs. User Plane Scaling: 04-system-design-scenarios/control-user-scaling.md
+      - 4G to 5G Migration (N26): 04-system-design-scenarios/brownfield-migration.md
+  - Standards & RFCs:
+      - 05-standards-and-rfcs/index.md
+      - 3GPP Spec Cheat Sheet: 05-standards-and-rfcs/3gpp-cheat-sheet.md
+      - IETF RFC Index: 05-standards-and-rfcs/ietf-rfc-index.md
